@@ -98,3 +98,7 @@ Route::prefix('laporan')->group(function () {
 Route::get('/kontak', function () {
     return view('kontak');
 });
+
+Route::get('/portal', function () {
+    return view('portal');
+});
