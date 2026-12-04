@@ -9,6 +9,7 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PerpusPeminjamanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PerpusLaporanController;
+use App\Http\Controllers\KeamananController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -101,4 +102,9 @@ Route::get('/kontak', function () {
 
 Route::get('/portal', function () {
     return view('portal');
+});
+
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });
